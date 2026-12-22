@@ -35,6 +35,43 @@ pnpm exec tsc --noEmit
 pnpm run build
 ```
 
+To test the GitHub Pages static export locally (`./out`):
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/portfolio pnpm run build
+```
+
+---
+
+## Deploy to GitHub Pages (Before Vercel)
+
+This repository includes a dedicated GitHub Actions workflow in [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) to publish a static export to **GitHub Pages** without affecting Vercel builds.
+
+- When `GITHUB_PAGES=true`, [`next.config.js`](./next.config.js) enables `output: "export"`, `trailingSlash: true`, `basePath` (populated from `NEXT_PUBLIC_BASE_PATH` via `actions/configure-pages`, defaulting to `/portfolio`), and a custom static image loader (`./lib/utils.ts`) when a `basePath` is set (or `images: { unoptimized: true }` when `basePath` is empty) so all `<Image>` and media paths resolve cleanly under `/portfolio/`.
+- When `GITHUB_PAGES` is unset, Next.js runs in standard mode for Vercel and local development.
+
+### Step-by-Step GitHub Pages Deployment
+
+1. **Push the GitHub Pages workflow and configuration to `main`**:
+
+   ```bash
+   git add .github/workflows/deploy-pages.yml next.config.js lib/utils.ts app/about/page.tsx components/ .env.example DEPLOYMENT.md
+   git commit -m "chore: configure GitHub Pages static export and workflow"
+   git push origin main
+   ```
+
+2. **Enable GitHub Pages with GitHub Actions as the source**:
+   - Open your GitHub repository (`VishalKumar2104/portfolio`) and go to **Settings -> Pages**.
+   - Under **Build and deployment -> Source**, select **GitHub Actions** (not *Deploy from a branch*).
+
+3. **Monitor the workflow**:
+   - Open the **Actions** tab and watch **Deploy to GitHub Pages** (`build` -> `deploy`).
+   - If you only edited `README.md` or `DEPLOYMENT.md` (which are in `paths-ignore`), or want to re-run manually, click **Actions -> Deploy to GitHub Pages -> Run workflow** (`workflow_dispatch`).
+
+4. **Open your live GitHub Pages site**:
+   - Once `deploy` completes, visit:
+     `https://vishalkumar2104.github.io/portfolio/`
+
 ---
 
 ## Option 1: Manual Vercel Deployment

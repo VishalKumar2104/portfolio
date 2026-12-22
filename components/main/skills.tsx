@@ -38,6 +38,7 @@ import { TbApi, TbBinaryTree, TbCloudComputing } from "react-icons/tb";
 import { SkillDataProvider } from "@/components/sub/skill-data-provider";
 import { SkillText } from "@/components/sub/skill-text";
 import { SKILL_CATEGORIES, SKILL_DATA } from "@/constants";
+import { withBasePath } from "@/lib/utils";
 
 type IconSpec = {
   icon: IconType;
@@ -181,7 +182,7 @@ export const Skills = () => {
             muted
             autoPlay
           >
-            <source src="/videos/skills-bg.webm" type="video/webm" />
+            <source src={withBasePath("/videos/skills-bg.webm")} type="video/webm" />
           </video>
         </div>
       </div>

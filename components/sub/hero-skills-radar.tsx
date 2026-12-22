@@ -34,6 +34,7 @@ import {
 import { TbApi, TbCloudComputing } from "react-icons/tb";
 
 import { SKILL_CATEGORIES } from "@/constants";
+import { withBasePath } from "@/lib/utils";
 
 type SkillMeta = {
   icon: IconType;
@@ -235,7 +236,7 @@ export const HeroSkillsRadar = () => {
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/hero-grid.svg"
+          src={withBasePath("/hero-grid.svg")}
           alt=""
           className="relative h-full w-full object-contain"
         />

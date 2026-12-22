@@ -1,4 +1,5 @@
 import { HeroContent } from "@/components/sub/hero-content";
+import { withBasePath } from "@/lib/utils";
 
 export const Hero = () => {
   return (
@@ -13,7 +14,7 @@ export const Hero = () => {
         playsInline
         className="rotate-180 absolute top-[-340px] left-0 w-full h-full object-cover -z-20 pointer-events-none"
       >
-        <source src="/videos/blackhole.webm" type="video/webm" />
+        <source src={withBasePath("/videos/blackhole.webm")} type="video/webm" />
       </video>
 
       <HeroContent />

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { slideInFromTop } from "@/lib/motion";
+import { withBasePath } from "@/lib/utils";
 
 export const Encryption = () => {
   return (
@@ -64,7 +65,7 @@ export const Encryption = () => {
           preload="false"
           className="w-full h-auto opacity-85"
         >
-          <source src="/videos/encryption-bg.webm" type="video/webm" />
+          <source src={withBasePath("/videos/encryption-bg.webm")} type="video/webm" />
         </video>
       </div>
     </section>

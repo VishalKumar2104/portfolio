@@ -20,11 +20,34 @@ const getLocalNetworkIPs = () => {
   }
 };
 
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const githubPagesBasePath = isGithubPages
+  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "/portfolio").replace(/\/+$/, "")
+  : "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: Array.from(
     new Set(["10.163.99.81", "127.0.0.1", ...getLocalNetworkIPs()])
   ),
+  ...(isGithubPages
+    ? {
+        output: "export",
+        trailingSlash: true,
+        images: githubPagesBasePath
+          ? {
+              loader: "custom",
+              loaderFile: "./lib/utils.ts",
+            }
+          : {
+              unoptimized: true,
+            },
+        ...(githubPagesBasePath ? { basePath: githubPagesBasePath } : {}),
+        env: {
+          NEXT_PUBLIC_BASE_PATH: githubPagesBasePath,
+        },
+      }
+    : {}),
 };
 
 module.exports = nextConfig;
