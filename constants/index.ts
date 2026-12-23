@@ -12,6 +12,8 @@ export const PROFILE = {
   seeking:
     "Seeking an entry-level Software Engineer, Graduate Engineer Trainee, Java Full Stack Developer or AWS Cloud Engineer role.",
   leetcodeSolved: "80+ LeetCode problems",
+  resume: "/resume/Vishal-K-Resume.pdf",
+  resumeFileName: "Vishal-K-Resume.pdf",
 } as const;
 
 export const SKILL_DATA = [

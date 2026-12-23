@@ -5,19 +5,23 @@ import { useEffect, useRef, useState } from "react";
 import {
   FaCheck,
   FaCopy,
+  FaDownload,
   FaEnvelope,
   FaExternalLinkAlt,
+  FaFilePdf,
   FaMapMarkerAlt,
   FaPhoneAlt,
 } from "react-icons/fa";
 
 import { PROFILE, SOCIALS } from "@/constants";
+import { withBasePath } from "@/lib/utils";
 
 type CopiedField = "email" | "phone" | null;
 
 export const Contact = () => {
   const [copiedField, setCopiedField] = useState<CopiedField>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resumeHref = withBasePath(PROFILE.resume);
 
   useEffect(() => {
     return () => {
@@ -175,6 +179,49 @@ export const Contact = () => {
               <p className="text-sm md:text-base font-medium text-gray-200">
                 {PROFILE.location}
               </p>
+            </div>
+          </div>
+
+          {/* Resume */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#2A0E61] bg-[#0b0620]/80 p-4 hover:border-[#7042f888] transition-colors">
+            <a
+              href={resumeHref}
+              download={PROFILE.resumeFileName}
+              className="flex items-center gap-3.5 min-w-0 group flex-1"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1a0b3b] border border-[#7042f855] text-cyan-300 group-hover:text-purple-300 transition-colors">
+                <FaFilePdf className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wider text-gray-400">
+                  Resume
+                </p>
+                <p className="text-sm md:text-base font-medium text-gray-100 group-hover:text-cyan-300 transition-colors truncate">
+                  {PROFILE.resumeFileName}
+                </p>
+                <p className="text-xs text-gray-400">PDF · Click to download</p>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={resumeHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#7042f855] bg-[#1a0b3b]/80 px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-[#7042f8] hover:text-white transition"
+              >
+                <span>View</span>
+                <FaExternalLinkAlt className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={resumeHref}
+                download={PROFILE.resumeFileName}
+                aria-label={`Download ${PROFILE.resumeFileName}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#7042f855] bg-[#1a0b3b]/80 px-3 py-1.5 text-xs font-medium text-gray-200 hover:border-cyan-400 hover:text-cyan-300 transition"
+              >
+                <FaDownload className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Download</span>
+              </a>
             </div>
           </div>
         </div>
